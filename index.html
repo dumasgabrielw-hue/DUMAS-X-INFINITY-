@@ -1,4 +1,243 @@
 
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUMAS X INFINITY 👑</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080812;color:white;font-family:Arial;text-align:center}
+header{padding:22px;background:linear-gradient(120deg,#17132d,#6524a0)}
+header img{max-width:230px;width:90%;max-height:120px;object-fit:contain}
+h1{color:#e0b2ff}
+main{max-width:950px;margin:auto;padding:12px}
+section{background:#171629;border:1px solid #623b91;border-radius:15px;padding:17px;margin:15px 0}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:8px;border:1px solid #72519b;background:#090916;color:white}
+button{background:#8739cf;color:white;border:0;padding:12px 17px;border-radius:8px;margin:5px;cursor:pointer;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.product{background:#28223d;padding:13px;border-radius:12px}
+.price{color:#d8a5ff;font-weight:bold}
+.small{font-size:13px;color:#bbb}
+#balance{color:#70edb1;font-weight:bold}
+.order{background:#24213a;margin:8px;padding:10px;border-radius:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<img src="dumas-logo.png" alt="DUMAS X INFINITY">
+<h1>DUMAS X INFINITY 👑</h1>
+<p>Your Game, Your Power!</p>
+</header>
+
+<main>
+<section>
+<h2>👤 KREYE KONT OU</h2>
+<input id="name" placeholder="Non konplè ou">
+<input id="phone" placeholder="Nimewo telefòn">
+<input id="email" type="email" placeholder="Gmail ou">
+<button onclick="register()">KREYE KONT</button>
+<p id="accountMsg"></p>
+<p id="balance">Balans: 0 HTG</p>
+</section>
+
+<section>
+<h2>💰 DEPO</h2>
+<p>Voye lajan sou Natcash:</p>
+<h2>41712851</h2>
+<button onclick="copyNumber()">KOPYE NIMEWO</button>
+<input id="depositAmount" type="number" placeholder="Montan depo a (HTG)">
+<input id="depositRef" placeholder="Nimewo tranzaksyon an">
+<button onclick="deposit()">VOYE DEMANN DEPO</button>
+<p id="depositMsg" class="small"></p>
+</section>
+
+<section>
+<h2>🛒 BOUTIK NOU AN</h2>
+<h3>🏙️ FLEX CITY</h3>
+<div class="grid" id="flex"></div>
+<h3>🔥 FREE FIRE</h3>
+<div class="grid" id="ff"></div>
+</section>
+
+<section>
+<h2>🛍️ FÈ KÒMAND</h2>
+<p id="selected">Chwazi yon pwodwi anwo a.</p>
+<input id="playerId" placeholder="ID jwè ou nan jwèt la">
+<input id="buyerName" placeholder="Non kliyan an">
+<input id="buyerPhone" placeholder="Nimewo telefòn">
+<input id="buyerEmail" type="email" placeholder="Gmail kliyan an">
+<button onclick="buy()">KONFIME KÒMAND</button>
+<p class="small">Livrezon rapid nan 30 a 50 minit. Tan sa a se estimasyon.</p>
+<p id="buyMsg"></p>
+</section>
+
+<section>
+<h2>📦 LÒD MWEN</h2>
+<div id="myOrders">Pa gen kòmand pou kounye a.</div>
+</section>
+
+<section>
+<h2>🎟️ KÒD PWOMOSYON</h2>
+<input id="promo" placeholder="Antre kòd promo">
+<button onclick="usePromo()">VERIFYE KÒD</button>
+<p id="promoMsg"></p>
+</section>
+
+<section>
+<h2>💬 SÈVIS KLIYAN</h2>
+<p>Kontakte administrasyon an pou èd sou kòmand ou.</p>
+<a href="https://wa.me/50941712851">
+<button>EKRI NOU SOU WHATSAPP</button>
+</a>
+</section>
+
+<section>
+<h2>🔐 ADMINISTRATION</h2>
+<input id="adminPass" type="password" placeholder="Modpas administratè">
+<button onclick="adminLogin()">ANTRE</button>
+<div id="adminPanel" class="hidden">
+<h3>Demann depo</h3>
+<div id="deposits"></div>
+<h3>Kòmand kliyan</h3>
+<div id="allOrders"></div>
+</div>
+</section>
+</main>
+
+<script>
+const products=[
+{name:"FLEX PASS",price:615,game:"flex"},
+{name:"825 Diamonds",price:500,game:"flex"},
+{name:"1 Kantenè",price:200,game:"flex"},
+{name:"2 Kantenè",price:400,game:"flex"},
+{name:"3 Kantenè",price:600,game:"flex"},
+{name:"50 Kantenè",price:10000,game:"flex"},
+{name:"VIP",price:1000,game:"flex"},
+{name:"125 Diamonds",price:300,game:"flex"},
+{name:"60 Diamonds",price:250,game:"flex"},
+{name:"300 Diamonds",price:400,game:"flex"},
+{name:"Bouyha Pass",price:1000,game:"ff"},
+{name:"110 Diamonds",price:150,game:"ff"},
+{name:"220 Diamonds",price:300,game:"ff"},
+{name:"1000 Diamonds",price:1500,game:"ff"}
+];
+
+let selected=null;
+let customer=JSON.parse(localStorage.getItem("dumasCustomer")||"null");
+
+function showAccount(){
+if(customer){
+document.getElementById("name").value=customer.name;
+document.getElementById("phone").value=customer.phone;
+document.getElementById("email").value=customer.email;
+document.getElementById("accountMsg").textContent="Kont ou anrejistre sou aparèy sa a.";
+}
+}
+function register(){
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let email=document.getElementById("email").value.trim();
+if(!name||!phone||!email){alert("Ranpli tout chan yo.");return;}
+customer={name,phone,email};
+localStorage.setItem("dumasCustomer",JSON.stringify(customer));
+document.getElementById("accountMsg").textContent="Kont lokal kreye avèk siksè!";
+}
+function renderProducts(){
+products.forEach((p,i)=>{
+let card=document.createElement("div");
+card.className="product";
+card.innerHTML="<h4>"+p.name+"</h4><p class='price'>"+p.price+" HTG</p>";
+let b=document.createElement("button");
+b.textContent="CHWAZI";
+b.onclick=()=>choose(i);
+card.appendChild(b);
+document.getElementById(p.game).appendChild(card);
+});
+}
+function choose(i){
+selected=products[i];
+document.getElementById("selected").textContent=
+selected.game==="flex"?"Flex City - ":"Free Fire - "+selected.name;
+document.getElementById("selected").textContent=
+(selected.game==="flex"?"Flex City - ":"Free Fire - ")+selected.name+" — "+selected.price+" HTG";
+document.getElementById("playerId").placeholder=
+selected.game==="flex"?"ID jwè Flex City":"ID jwè Free Fire";
+document.getElementById("selected").scrollIntoView({behavior:"smooth"});
+}
+function buy(){
+if(!selected){alert("Chwazi yon pwodwi anvan.");return;}
+let id=document.getElementById("playerId").value.trim();
+let name=document.getElementById("buyerName").value.trim();
+let phone=document.getElementById("buyerPhone").value.trim();
+let email=document.getElementById("buyerEmail").value.trim();
+if(!id||!name||!phone||!email){alert("Ranpli tout enfòmasyon yo.");return;}
+let orders=JSON.parse(localStorage.getItem("dumasOrders")||"[]");
+let order={game:selected.game,name:selected.name,price:selected.price,id,nameBuyer:name,phone,email,status:"An atant"};
+orders.push(order);
+localStorage.setItem("dumasOrders",JSON.stringify(orders));
+document.getElementById("buyMsg").textContent="Kòmand anrejistre. Tann administrasyon an verifye peman an.";
+document.getElementById("buyerName").value="";
+document.getElementById("buyerPhone").value="";
+document.getElementById("buyerEmail").value="";
+document.getElementById("playerId").value="";
+showOrders();
+}
+function showOrders(){
+let orders=JSON.parse(localStorage.getItem("dumasOrders")||"[]");
+document.getElementById("myOrders").innerHTML=orders.length?
+orders.map(o=>"<div class='order'>"+o.name+" — "+o.price+" HTG<br>Estati: "+o.status+"</div>").join(""):"Pa gen kòmand pou kounye a.";
+}
+function copyNumber(){
+navigator.clipboard.writeText("41712851").then(()=>alert("Nimewo a kopye!")).catch(()=>alert("Natcash: 41712851"));
+}
+function deposit(){
+let amount=Number(document.getElementById("depositAmount").value);
+let ref=document.getElementById("depositRef").value.trim();
+if(amount<=0||!ref){alert("Mete montan ak nimewo tranzaksyon.");return;}
+let list=JSON.parse(localStorage.getItem("dumasDeposits")||"[]");
+list.push({amount,ref,status:"An atant"});
+localStorage.setItem("dumasDeposits",JSON.stringify(list));
+document.getElementById("depositMsg").textContent="Demann lan anrejistre. Peman an poko verifye.";
+}
+function usePromo(){
+document.getElementById("promoMsg").textContent="Pa gen kòd promo aktif pou kounye a.";
+}
+function adminLogin(){
+if(document.getElementById("adminPass").value!=="Dumas2026"){
+alert("Modpas pa kòrèk.");return;
+}
+document.getElementById("adminPanel").classList.remove("hidden");
+renderAdmin();
+}
+function renderAdmin(){
+let deposits=JSON.parse(localStorage.getItem("dumasDeposits")||"[]");
+let orders=JSON.parse(localStorage.getItem("dumasOrders")||"[]");
+document.getElementById("deposits").innerHTML=deposits.map((d,i)=>
+"<div class='order'>"+d.amount+" HTG | Tranzaksyon: "+d.ref+" | "+d.status+"<br><button onclick='approveDeposit("+i+")'>MAKE VERIFYE</button></div>").join("")||"Pa gen demann depo.";
+document.getElementById("allOrders").innerHTML=orders.map((o,i)=>
+"<div class='order'>"+o.name+" | "+o.price+" HTG | ID: "+o.id+"<br>"+o.nameBuyer+" | "+o.phone+" | "+o.email+"<br>Estati: "+o.status+"<br><button onclick='completeOrder("+i+")'>MAKE KONPLÈ</button></div>").join("")||"Pa gen kòmand.";
+}
+function approveDeposit(i){
+let list=JSON.parse(localStorage.getItem("dumasDeposits")||"[]");
+list[i].status="Verifye pa administratè";
+localStorage.setItem("dumasDeposits",JSON.stringify(list));
+renderAdmin();
+}
+function completeOrder(i){
+let list=JSON.parse(localStorage.getItem("dumasOrders")||"[]");
+list[i].status="Konplè";
+localStorage.setItem("dumasOrders",JSON.stringify(list));
+showOrders();renderAdmin();
+}
+renderProducts();
+showAccount();
+showOrders();
+</script>
+</body>
+</html>
+
 <h2>🛒 BOUTIK NOU AN</h2>
 
 <h3>🏙️ FLEX CITY</h3>
