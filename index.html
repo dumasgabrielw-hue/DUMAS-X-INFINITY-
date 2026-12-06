@@ -1,4 +1,135 @@
 
+<style>
+#gaboo {
+  position:fixed;
+  bottom:20px;
+  right:15px;
+  z-index:99999;
+  font-family:Arial,sans-serif;
+}
+#gaboo-open {
+  background:#7138e8;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#gaboo-window {
+  display:none;
+  width:290px;
+  background:#151525;
+  color:white;
+  border:1px solid #7138e8;
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:10px;
+  box-shadow:0 5px 25px #0008;
+}
+#gaboo-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #444;
+  padding-bottom:10px;
+}
+#gaboo-logo {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#7138e8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  font-weight:bold;
+}
+#gaboo-messages {
+  height:170px;
+  overflow-y:auto;
+  padding:10px 0;
+  font-size:14px;
+}
+.gaboo-msg {
+  background:#292442;
+  padding:9px;
+  border-radius:10px;
+  margin:6px 0;
+}
+#gaboo-input {
+  width:68%;
+  padding:10px;
+  border-radius:8px;
+  border:0;
+}
+#gaboo-send {
+  background:#7138e8;
+  color:white;
+  padding:10px;
+  border:0;
+  border-radius:8px;
+}
+</style>
+
+<div id="gaboo">
+  <div id="gaboo-window">
+    <div id="gaboo-head">
+      <div id="gaboo-logo">G</div>
+      <div>
+        <b>GABOO</b><br>
+        <small style="color:#36df91">● Agent assistance</small>
+      </div>
+      <button onclick="document.getElementById('gaboo-window').style.display='none'"
+      style="margin-left:auto;background:none;color:white;border:0;font-size:20px">×</button>
+    </div>
+
+    <div id="gaboo-messages">
+      <div class="gaboo-msg">
+        Bonjou! Mwen se GABOO 👑 Kijan mwen ka ede w jodi a?
+      </div>
+    </div>
+
+    <input id="gaboo-input" placeholder="Ekri mesaj ou...">
+    <button id="gaboo-send" onclick="gabooSend()">Voye</button>
+  </div>
+
+  <button id="gaboo-open"
+  onclick="document.getElementById('gaboo-window').style.display='block'">
+    💬 GABOO
+  </button>
+</div>
+
+<script>
+function gabooSend(){
+ const input=document.getElementById('gaboo-input');
+ const box=document.getElementById('gaboo-messages');
+ const msg=input.value.trim().toLowerCase();
+
+ if(!msg)return;
+
+ box.innerHTML += '<div class="gaboo-msg"><b>Ou:</b> '+msg.replace(/[&<>"']/g,'')+'</div>';
+
+ let reply='Mèsi paske ou kontakte DUMAS X INFINITY 👑. Kisa ou bezwen achte?';
+
+ if(msg.includes('flex')){
+  reply='🎮 Ou ka chwazi pwodwi Flex City nan seksyon Flex City.';
+ }else if(msg.includes('free fire')){
+  reply='🔥 Byenveni! Gade pwodwi Free Fire yo nan magazen an.';
+ }else if(msg.includes('pri') || msg.includes('diamant')){
+  reply='💎 Ale nan lis pwodwi yo pou wè pri yo an HTG.';
+ }else if(msg.includes('natcash') || msg.includes('peye')){
+  reply='💳 Ou ka konsilte enstriksyon peman Natcash sou sit la.';
+ }else if(msg.includes('kòmand') || msg.includes('commande')){
+  reply='📦 Pou suiv kòmand ou, kontakte sèvis kliyan an.';
+ }
+
+ box.innerHTML += '<div class="gaboo-msg"><b>GABOO:</b> '+reply+'</div>';
+ box.scrollTop=box.scrollHeight;
+ input.value='';
+}
+</script>
+
 file_00000000e9b481f5940db0d6d4ba55ad.png<!DOCTYPE html>
 <html lang="ht">
 <head>
