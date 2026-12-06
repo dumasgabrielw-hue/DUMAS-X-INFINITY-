@@ -1,7 +1,5 @@
 # DUMAS-X-INFINITY-
 DUMAS X INFINITY 👑 TUP_UP JEUX, PRODUITS ET SERVICES
-file_00000000e9b481f5940db0d6d4ba55ad.png
-
 <section id="account" class="hidden">
   <h2>👑 KREYE KONT DUMAS X INFINITY</h2>
 
